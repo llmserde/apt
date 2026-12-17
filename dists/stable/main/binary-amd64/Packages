@@ -1,0 +1,21 @@
+Package: llmserde-cli
+Version: 0.1.0-1
+Architecture: amd64
+Maintainer: LLMSerde contributors <hello@llmserde.org>
+Installed-Size: 17743
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
+Filename: pool/main/l/llmserde-cli/llmserde-cli_0.1.0-1_amd64.deb
+Size: 3532620
+MD5sum: 359ded015257aed5cb5ca4163e90428e
+SHA1: a97d94a65e8d3913463fb1f1fdf3d7921a92fa16
+SHA256: fead71e4a155666fcceaf45d0c6bb75aedb41e13c04545fcbf35822bb84497db
+Section: utils
+Priority: optional
+Homepage: https://llmserde.org/
+Description: parse and validate JSON produced by language models
+ Extract JSON from model output, inspect acceptance reports, process
+ JSON Lines batches and validate data against JSON Schema offline.
+ .
+ The default CLI also includes provider configuration checks, chat,
+ streaming and native OpenAI Responses commands.
+

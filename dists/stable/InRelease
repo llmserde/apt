@@ -1,0 +1,34 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Thu, 17 Dec 2026 23:35:50 +0000
+Description: LLMSerde CLI packages
+Label: LLMSerde
+Origin: LLMSerde
+Suite: stable
+MD5Sum:
+ 44738bf56a318aa38dbc31740531f59f              810 main/binary-amd64/Packages
+ e8e15fbc7dab5985b5b85c4192d967d6              557 main/binary-amd64/Packages.gz
+ e60ca46340ff9edbdfbd6c665464c7a2              644 main/binary-amd64/Packages.xz
+SHA1:
+ 92138a9b604b584ceb16277926870b5f297c3a0f              810 main/binary-amd64/Packages
+ 8f2b865541d70605821c6ff2732a1b0a95c8c769              557 main/binary-amd64/Packages.gz
+ a73ce75cb6d5cb3903ff26916149978421ccacfe              644 main/binary-amd64/Packages.xz
+SHA256:
+ 5f81489b64085575c685f04f1f960428d22f0b07fa7a660839696d9033fa6de0              810 main/binary-amd64/Packages
+ b1456410d68b0bf7601c6dc1ab5cc7653aa8ef0b4b2e3ba0edcf567faa04aeb5              557 main/binary-amd64/Packages.gz
+ f4f869039fab11b3a394f32a368ad9755ebcb6948163b8e339141791ad9f25d7              644 main/binary-amd64/Packages.xz
+SHA512:
+ a48dba97ee61fb26a31c1dc49e74d613f61169de0a36a700bf59d92100b3df6b3a071abed6ff6896440d01e267a788f6bb27b4dd9624560435b52c15d9ce86e0              810 main/binary-amd64/Packages
+ 1a197716aceda3925c53da0c924575c2f43506b1b89f705f985dd16e81367021f5589fcecbf484b40bc9ef7fc4bf6d6d35f84d2c57bd3e32aef2c1f196fb24a1              557 main/binary-amd64/Packages.gz
+ 093a4f4057a2636135b1f106c96d4ea8226c19589028dbc10ac0dfd1d0e4517fc227a77c9db1d6a1e8ad9cd2d006eeb54ec113744e4a3f96f818d4b680332f20              644 main/binary-amd64/Packages.xz
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQR0ipMor8Fv+NDGue8pYD4Axz+ynwUCayRx3wAKCRApYD4Axz+y
+n1H4AQCmEX1Ri4Ft8Ogv0ct9GSJIZNSypSYq/Wpu2JzeCw9szAEAiHm2ujlsksdt
+LQJU93oc/P16wk/QdWuBqRNffStmiQw=
+=CAqB
+-----END PGP SIGNATURE-----

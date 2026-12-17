@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install llmserde-cli with APT or aptitude · LLMSerde</title>
+<link rel="canonical" href="https://llmserde.org/apt/"><link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 6vw 3rem;max-width:62rem;background:#fbfaf6;color:#183037;font:1.04rem/1.63 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0;border-bottom:1px solid #becac3;margin-bottom:3.5rem}
+header a{color:#193b37;font-weight:750;text-decoration:none}
+aside{font:600 .77rem/1.4 ui-monospace,monospace;color:#066754;letter-spacing:.08em}
+a{color:#006652;text-underline-offset:.18em}a:focus-visible{outline:3px solid #b47725}
+h1,h2{font-family:Georgia,serif;line-height:1.16;font-weight:500;letter-spacing:-.03em}
+h1{font-size:clamp(2.4rem,5vw,3.8rem);margin:.55em 0}h2{font-size:clamp(1.7rem,3vw,2.1rem);margin-top:1.7em}
+p{max-width:68ch;overflow-wrap:anywhere}code{font: .92em/1.55 ui-monospace,monospace;background:#e6eee7;padding:.13em .25em;border-radius:.2em}
+pre{background:#123335;color:#eef8e8;overflow:auto;padding:1.25rem;border-radius:.55rem;border-left:4px solid #45a27c}pre code{font-size:.875rem;background:none;padding:0}
+main p:last-child{border-top:1px solid #becac3;margin-top:3rem;padding-top:1.2rem;font-size:.95rem}
+</style></head>
+<body><header><a href="/">LLMSerde</a><a href="https://github.com/llmserde/apt">GitHub ↗</a></header>
+<main><aside>LINUX &nbsp; / &nbsp; APT &nbsp; / &nbsp; AMD64</aside><h1>Install the LLMSerde CLI</h1>
+<p>Use APT or aptitude on <strong>Debian and Ubuntu, amd64</strong>. The first release is
+<code>llmserde-cli 0.1.0-1</code>. Its binary needs glibc 2.34 or newer and libgcc-s1.
+The package includes the CLI, its manual and dependency notices.</p>
+<p>The <a href="https://github.com/llmserde/llmserde-cli/releases/download/v0.1.0/llmserde-cli_0.1.0-1_amd64.deb">direct .deb download</a>
+and <a href="https://github.com/llmserde/llmserde-cli/releases/download/v0.1.0/llmserde-cli_0.1.0-1_amd64.deb.sha256">checksum</a>
+are available separately. To receive updates through your package manager, follow the steps below.</p>
+<h2>Verify the signing key</h2>
+<p>Compare the archive fingerprint with the one in the
+<a href="https://github.com/llmserde/llmserde-cli/blob/main/APT.md">CLI repository</a>.
+The commands below use curl and GnuPG. Run both blocks in the same shell.</p>
+<pre><code class="language-bash">set -e
+test &quot;$(dpkg --print-architecture)&quot; = amd64
+work=$(mktemp -d)
+base=https://llmserde.org/apt
+key=llmserde-archive-keyring.asc
+curl -fsSL &quot;$base/$key&quot; -o &quot;$work/$key&quot;
+fingerprint=$(gpg --batch --show-keys --with-colons &quot;$work/$key&quot; |
+  awk -F: '$1==&quot;pub&quot;{n++} $1==&quot;fpr&quot; &amp;&amp; !fp{fp=$10} END{if(n==1)print fp}')
+test &quot;$fingerprint&quot; = 7CAB0A1FF4AD260BB8D472A74A5F4654E562B554
+sudo install -d -m 0755 /etc/apt/keyrings
+sudo install -m 0644 &quot;$work/$key&quot; &quot;/etc/apt/keyrings/$key&quot;
+</code></pre>
+<h2>Add the repository</h2>
+<p>The <a href="https://llmserde.org/apt/llmserde.sources">source definition</a> scopes the
+key to this repository. The <a href="https://llmserde.org/apt/llmserde.pref">preferences file</a>
+allows the CLI at priority 100 and excludes other package names from this origin.</p>
+<pre><code class="language-bash">cat &lt;&lt;'SOURCE' | sudo tee /etc/apt/sources.list.d/llmserde.sources &gt;/dev/null
+Types: deb
+URIs: https://llmserde.org/apt/
+Suites: stable
+Components: main
+Architectures: amd64
+Signed-By: /etc/apt/keyrings/llmserde-archive-keyring.asc
+SOURCE
+cat &lt;&lt;'PREF' | sudo tee /etc/apt/preferences.d/llmserde.pref &gt;/dev/null
+Package: llmserde-cli
+Pin: origin llmserde.org
+Pin-Priority: 100
+
+Package: *
+Pin: origin llmserde.org
+Pin-Priority: -1
+PREF
+sudo apt update
+apt-cache policy llmserde-cli
+sudo apt install llmserde-cli
+</code></pre>
+<p>If you prefer aptitude, run <code>sudo aptitude install llmserde-cli</code> in place of
+the last command. If you also installed the CLI through Cargo, use
+<code>type -a llmserde-cli</code> to see which executable your shell selects.</p>
+<h2>Try it offline</h2>
+<pre><code class="language-bash">/usr/bin/llmserde-cli --version
+printf '%s' '{&quot;ok&quot;: true,}' | /usr/bin/llmserde-cli sanitize --report
+</code></pre>
+<p>The report shows the accepted object and the syntax normalization. No model
+account is needed. See the <a href="https://llmserde.org/getting-started.html#inspect-a-cli-result">quickstart</a>
+and the <a href="https://github.com/llmserde/llmserde-cli/releases/download/v0.1.0/llmserde-cli_0.1.0-1_packaging.tar.gz">packaging source</a>.</p>
+<h2>Remove the package and repository</h2>
+<pre><code class="language-bash">sudo apt remove llmserde-cli
+sudo rm -f /etc/apt/sources.list.d/llmserde.sources
+sudo rm -f /etc/apt/preferences.d/llmserde.pref
+sudo rm -f /etc/apt/keyrings/llmserde-archive-keyring.asc
+sudo apt update
+</code></pre>
+<p><a href="https://llmserde.org/apt/dists/stable/InRelease">Signed release</a> ·
+<a href="https://llmserde.org/apt/dists/stable/main/binary-amd64/Packages">Package index</a> ·
+<a href="https://llmserde.org/contact.html">Security contact</a></p></main></body></html>
