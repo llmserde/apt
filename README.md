@@ -1,8 +1,32 @@
 # Install the LLMSerde CLI
 
+LLMSerde parses untrusted LLM output into typed objects with an audit report.
+
 Use APT or aptitude on **Debian and Ubuntu, amd64**. The first release is
 `llmserde-cli 0.1.0-1`. Its binary needs glibc 2.34 or newer and libgcc-s1.
 The package includes the CLI, its manual and dependency notices.
+
+If you have [verified the key](#verify-the-signing-key) and [added the signed
+repository](#add-the-repository), install the CLI and try an offline example.
+The last command checks that two competing objects produce a rejection.
+
+```bash
+sudo apt update
+sudo apt install llmserde-cli
+```
+
+```bash
+cli=/usr/bin/llmserde-cli
+"$cli" --version
+ticket='Ticket {"kind":"bug",}'
+printf '%s' "$ticket" | "$cli" sanitize --report
+first='{"workspace":"x"}'
+second='{"workspace":7}'
+result=$(printf '%s %s' "$first" "$second" |
+  "$cli" sanitize --report || true)
+printf '%s\n' "$result"
+printf '%s' "$result" | grep -q ambiguous_candidates
+```
 
 The [direct .deb download](https://github.com/llmserde/llmserde-cli/releases/download/v0.1.0/llmserde-cli_0.1.0-1_amd64.deb)
 and [checksum](https://github.com/llmserde/llmserde-cli/releases/download/v0.1.0/llmserde-cli_0.1.0-1_amd64.deb.sha256)
